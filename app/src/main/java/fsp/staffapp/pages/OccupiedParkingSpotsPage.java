@@ -1,4 +1,4 @@
-package fsp.staffapp;
+package fsp.staffapp.pages;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -7,7 +7,9 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import fsp.staffapp.R;
 import fsp.staffapp.network.ApiClient;
+import fsp.staffapp.network.ParkingSpotApi;
 import fsp.staffapp.template.Template;
 
 public class OccupiedParkingSpotsPage extends Template {
@@ -16,6 +18,8 @@ public class OccupiedParkingSpotsPage extends Template {
     private Button searchBtn;
     private Button reportBtn;
     private TextView result;
+
+    static ParkingSpotApi parkingSpotApi = ApiClient::getLicensePlate;
 
     @Override
     protected void onCreate(Bundle instance) {
@@ -32,10 +36,12 @@ public class OccupiedParkingSpotsPage extends Template {
         searchBtn.setOnClickListener(view -> searchParkingSpot());
 
         reportBtn.setOnClickListener(view -> {
-
             String parkingSpot = spotInput.getText().toString().trim().toUpperCase();
 
-            Intent intent = new Intent(OccupiedParkingSpotsPage.this, ReportIllegalParkingPage.class);
+            Intent intent = new Intent(
+                    OccupiedParkingSpotsPage.this,
+                    ReportIllegalParkingPage.class
+            );
 
             intent.putExtra("parkingSpot", parkingSpot);
             startActivity(intent);
@@ -58,8 +64,7 @@ public class OccupiedParkingSpotsPage extends Template {
         reportBtn.setVisibility(View.GONE);
         searchBtn.setEnabled(false);
 
-        // Ask ApiClient to retrieve the expected license plate
-        ApiClient.getLicensePlate(parkingSpot, new ApiClient.ApiCallback() {
+        parkingSpotApi.getLicensePlate(parkingSpot, new ApiClient.ApiCallback() {
 
             @Override
             public void onSuccess(String response) {
@@ -87,8 +92,7 @@ public class OccupiedParkingSpotsPage extends Template {
             @Override
             public void onError(String error) {
 
-                result.setText("Could not retrieve parking spot.\n" + error
-                );
+                result.setText("Could not retrieve parking spot.\n" + error);
 
                 result.setVisibility(View.VISIBLE);
                 reportBtn.setVisibility(View.GONE);

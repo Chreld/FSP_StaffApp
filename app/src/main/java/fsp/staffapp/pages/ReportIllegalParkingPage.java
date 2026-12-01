@@ -1,4 +1,4 @@
-package fsp.staffapp;
+package fsp.staffapp.pages;
 
 import android.os.Bundle;
 import android.view.View;
@@ -6,7 +6,9 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import fsp.staffapp.R;
 import fsp.staffapp.network.ApiClient;
+import fsp.staffapp.network.IllegalParkingReportApi;
 import fsp.staffapp.template.Template;
 
 import org.json.JSONException;
@@ -20,6 +22,8 @@ public class ReportIllegalParkingPage extends Template {
     private EditText parkingSpotInput;
     private Button submitReportBtn;
     private TextView reportResult;
+
+    static IllegalParkingReportApi reportApi = ApiClient::reportIllegalParking;
 
     @Override
     protected void onCreate(Bundle instance) {
@@ -47,9 +51,7 @@ public class ReportIllegalParkingPage extends Template {
         String parkingSpot = parkingSpotInput.getText().toString().trim().toUpperCase();
 
         if (licensePlate.isEmpty() || parkingSpot.isEmpty()) {
-
             reportResult.setText("Please enter a license plate and parking spot.");
-
             reportResult.setVisibility(View.VISIBLE);
             return;
         }
@@ -62,7 +64,6 @@ public class ReportIllegalParkingPage extends Template {
             report.put("reportedAt", OffsetDateTime.now().toString());
 
         } catch (JSONException e) {
-
             reportResult.setText("Could not prepare the report.");
             reportResult.setVisibility(View.VISIBLE);
             return;
@@ -72,19 +73,16 @@ public class ReportIllegalParkingPage extends Template {
         reportResult.setText("Submitting report...");
         reportResult.setVisibility(View.VISIBLE);
 
-        // Ask ApiClient to submit the report
-        ApiClient.reportIllegalParking(report, new ApiClient.ApiCallback() {
+        reportApi.reportIllegalParking(report, new ApiClient.ApiCallback() {
 
             @Override
             public void onSuccess(String response) {
-
                 reportResult.setText("Report submitted successfully.");
                 submitReportBtn.setEnabled(true);
             }
 
             @Override
             public void onError(String error) {
-
                 reportResult.setText("Could not submit report: " + error);
                 submitReportBtn.setEnabled(true);
             }
