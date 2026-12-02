@@ -1,4 +1,4 @@
-package fsp.staffapp;
+package fsp.staffapp.pages;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -6,6 +6,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+
+import fsp.staffapp.R;
 
 public class LoginPage extends AppCompatActivity {
 
@@ -20,11 +22,11 @@ public class LoginPage extends AppCompatActivity {
         TextView loginMessageException = findViewById(R.id.loginMessage);
 
         loginBtn.setOnClickListener(view -> {
-            String username = usernameInput.getText().toString().trim();
+            String username = usernameInput.getText().toString().trim().toUpperCase();
             String password = passwordInput.getText().toString();
 
             //TODO: Temp data to test login.
-            if (username.equals("staff") && password.equals("1234")) {
+            if (username.equals("STAFF") && password.equals("1234")) {
                 Intent intent = new Intent(LoginPage.this, MainMenuPage.class);
                 startActivity(intent);
 

@@ -15,19 +15,19 @@
         android:usesCleartextTraffic="true">
 
         <activity
-            android:name=".OccupiedParkingSpotsPage"
+            android:name=".pages.OccupiedParkingSpotsPage"
             android:exported="false" />
 
         <activity
-            android:name=".ReportIllegalParkingPage"
+            android:name=".pages.ReportIllegalParkingPage"
             android:exported="false" />
 
         <activity
-            android:name=".MainMenuPage"
+            android:name=".pages.MainMenuPage"
             android:exported="false" />
 
         <activity
-            android:name=".LoginPage"
+            android:name=".pages.LoginPage"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
 
