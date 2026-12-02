@@ -59,7 +59,7 @@ public class OccupiedParkingSpotsPage extends Template {
             return;
         }
 
-        result.setText("Checking parking spot...");
+        result.setText(R.string.checking_parking_spot);
         result.setVisibility(View.VISIBLE);
         reportBtn.setVisibility(View.GONE);
         searchBtn.setEnabled(false);
@@ -92,7 +92,7 @@ public class OccupiedParkingSpotsPage extends Template {
             @Override
             public void onError(String error) {
 
-                result.setText("Could not retrieve parking spot.\n" + error);
+                result.setText(getString(R.string.parking_spot_error, error));
 
                 result.setVisibility(View.VISIBLE);
                 reportBtn.setVisibility(View.GONE);
