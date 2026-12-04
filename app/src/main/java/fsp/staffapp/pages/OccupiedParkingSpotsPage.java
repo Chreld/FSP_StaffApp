@@ -26,6 +26,7 @@ public class OccupiedParkingSpotsPage extends Template {
         super.onCreate(instance);
         setContentView(R.layout.activity_occupied_parking_spots);
 
+        // Connect the layout elements
         spotInput = findViewById(R.id.spotInput);
         searchBtn = findViewById(R.id.searchBtn);
         result = findViewById(R.id.result);
@@ -35,13 +36,11 @@ public class OccupiedParkingSpotsPage extends Template {
 
         searchBtn.setOnClickListener(view -> searchParkingSpot());
 
+        // Open the report page with the selected parking spot
         reportBtn.setOnClickListener(view -> {
             String parkingSpot = spotInput.getText().toString().trim().toUpperCase();
 
-            Intent intent = new Intent(
-                    OccupiedParkingSpotsPage.this,
-                    ReportIllegalParkingPage.class
-            );
+            Intent intent = new Intent(OccupiedParkingSpotsPage.this, ReportIllegalParkingPage.class);
 
             intent.putExtra("parkingSpot", parkingSpot);
             startActivity(intent);
@@ -52,6 +51,7 @@ public class OccupiedParkingSpotsPage extends Template {
 
         String parkingSpot = spotInput.getText().toString().trim().toUpperCase();
 
+        // Check that a parking spot was entered
         if (parkingSpot.isEmpty()) {
             result.setText(R.string.enter_parking_spot);
             result.setVisibility(View.VISIBLE);
@@ -64,28 +64,25 @@ public class OccupiedParkingSpotsPage extends Template {
         reportBtn.setVisibility(View.GONE);
         searchBtn.setEnabled(false);
 
+        // Request the expected license plate from the backend
         parkingSpotApi.getLicensePlate(parkingSpot, new ApiClient.ApiCallback() {
 
             @Override
             public void onSuccess(String response) {
 
-                String licensePlate = response.trim();
+                String licensePlate = response == null ? "" : response.trim();
 
                 if (licensePlate.isEmpty() || licensePlate.equalsIgnoreCase("null")) {
-
                     result.setText(R.string.no_car_expected);
-                    reportBtn.setVisibility(View.VISIBLE);
 
                 } else {
-
                     result.setText(getString(
                             R.string.expected_license_plate,
                             licensePlate
                     ));
-
-                    reportBtn.setVisibility(View.GONE);
                 }
 
+                reportBtn.setVisibility(View.VISIBLE);
                 searchBtn.setEnabled(true);
             }
 

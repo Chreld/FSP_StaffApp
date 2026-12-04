@@ -22,7 +22,7 @@ public class ApiRequest {
     private static final ExecutorService executor = Executors.newSingleThreadExecutor();
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
 
-    // Handle the actual HTTP connection
+    // Handle HTTP requests in the background
     public static void makeRequest(
             String method,
             String endpoint,
@@ -33,6 +33,7 @@ public class ApiRequest {
             HttpURLConnection connection = null;
 
             try {
+                // Create the connection to the backend
                 URL url = new URL(ApiConfig.BASE_URL + endpoint);
 
                 connection = (HttpURLConnection) url.openConnection();
@@ -54,6 +55,7 @@ public class ApiRequest {
                     }
                 }
 
+                // Get the HTTP response
                 int status = connection.getResponseCode();
 
                 InputStream inputStream;
@@ -66,13 +68,10 @@ public class ApiRequest {
 
                 StringBuilder response = new StringBuilder();
 
+                // Read the response body
                 if (inputStream != null) {
 
-                    try (BufferedReader reader = new BufferedReader(
-                            new InputStreamReader(
-                                    inputStream,
-                                    StandardCharsets.UTF_8
-                            ))) {
+                    try (BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
 
                         String line;
 
@@ -95,9 +94,7 @@ public class ApiRequest {
 
                 android.util.Log.e("ApiClient", "API request failed", e);
 
-                mainHandler.post(() ->
-                        callback.onError(e.getMessage())
-                );
+                mainHandler.post(() -> callback.onError(e.getMessage()));
 
             } finally {
                 if (connection != null) {

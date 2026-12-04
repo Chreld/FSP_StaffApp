@@ -16,15 +16,26 @@ public class MainMenuPage extends AppCompatActivity {
 
         Button usedSpotsBtn = findViewById(R.id.usedSpotsButton);
         Button reportIllegalBtn = findViewById(R.id.reportIllegalButton);
+        Button logoutBtn = findViewById(R.id.logoutButton);
 
+        // Open the occupied parking spots page
         usedSpotsBtn.setOnClickListener(view -> {
             Intent intent = new Intent(MainMenuPage.this, OccupiedParkingSpotsPage.class);
             startActivity(intent);
         });
 
+        // Open the illegal parking report page
         reportIllegalBtn.setOnClickListener(view -> {
             Intent intent = new Intent(MainMenuPage.this, ReportIllegalParkingPage.class);
             startActivity(intent);
+        });
+
+        // Return to login and clear the previous activity history
+        logoutBtn.setOnClickListener(view -> {
+            Intent intent = new Intent(MainMenuPage.this, LoginPage.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
         });
     }
 }

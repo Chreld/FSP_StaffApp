@@ -43,3 +43,27 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation("androidx.test.espresso:espresso-intents:3.7.0")
 }
+
+// Executes the hack adb reverse. We check for Linux first, then windows
+//TODO: Test on Windows. Linux test succeeded!
+tasks.register<Exec>("adbReverse") {
+    val adbPath = if (System.getProperty("os.name").lowercase().contains("linux")) {
+        "${System.getProperty("user.home")}/Android/Sdk/platform-tools/adb"
+    } else {
+        "${System.getenv("LOCALAPPDATA")}/Android/Sdk/platform-tools/adb.exe"
+    }
+
+    commandLine(
+        adbPath,
+        "reverse",
+        "tcp:9090",
+        "tcp:9090"
+    )
+}
+
+// A "dependency" for tasks.register above. It ensures the cmd is executed.
+tasks.matching {
+    it.name == "assembleDebug"
+}.configureEach {
+    dependsOn("adbReverse")
+}
