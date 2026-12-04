@@ -37,12 +37,12 @@
             android:layout_marginBottom="32dp" />
 
         <EditText
-            android:id="@+id/usernameInput"
+            android:id="@+id/emailInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/username_hint"
-            android:inputType="text"
-            android:autofillHints="username"
+            android:hint="@string/email_hint"
+            android:inputType="textEmailAddress"
+            android:autofillHints="emailAddress"
             android:singleLine="true"
             android:backgroundTint="#E8A1BB"
             android:background="#FCE7EF"

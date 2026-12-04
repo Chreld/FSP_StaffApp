@@ -52,7 +52,17 @@
             android:minHeight="56dp"
             android:text="@string/report_illegal_parking_title"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#B85C83" />
+            android:backgroundTint="#B85C83"
+            android:layout_marginBottom="32dp" />
+
+        <Button
+            android:id="@+id/logoutButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:text="@string/logout"
+            android:textColor="#684858"
+            android:backgroundTint="#F6D8BD" />
 
     </LinearLayout>
 

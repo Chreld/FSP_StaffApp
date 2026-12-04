@@ -15,6 +15,7 @@ public class Template extends AppCompatActivity {
         super.onCreate(savedInstanceState);
     }
 
+    // Create a simple menu layout with a title and message
     protected void menuTemplate(int titleText, int messageText) {
         layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);

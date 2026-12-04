@@ -2,15 +2,16 @@
 <resources>
     <!-- Login page -->
     <string name="app_name">FSP StaffApp</string>
-    <string name="login_error">Invalid username or password.</string>
+    <string name="login_error">Incorrect username or password.</string>
     <string name="login_subtitle">Parking Management</string>
-    <string name="username_hint">Staff username</string>
-    <string name="password_hint">Password</string>
+    <string name="email_hint">Email (Staff@fsp.dk)</string>
+    <string name="password_hint">Password (1234)</string>
     <string name="login_btn">Log in</string>
 
     <!-- Main menu page -->
     <string name="menu_title">Staff Menu</string>
     <string name="menu_subtitle">What would you like to do?</string>
+    <string name="logout">Log out</string>
 
     <!-- Parking spots page -->
     <string name="occupied_spots_title">Used Parking Spots</string>
